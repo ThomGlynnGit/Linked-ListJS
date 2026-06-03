@@ -7,5 +7,5 @@ newList.append(4);
 newList.prepend(6);
 newList.prepend(12);
 
-console.log(newList.contains(4));
-console.log(newList.contains(8));
+console.log(newList.findIndex(6));
+console.log(newList.findIndex(8));

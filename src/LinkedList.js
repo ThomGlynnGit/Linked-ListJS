@@ -93,15 +93,28 @@ export class LinkedList {
   contains(value) {
     let currentNode = this.head;
 
-    if (currentNode) {
-      while (currentNode.next) {
-        if (currentNode.data === value || currentNode.next.data === value) {
-          return true;
-        } else {
-          currentNode = currentNode.next;
-        }
+    while (currentNode) {
+      if (currentNode.data === value) {
+        return true;
+      } else {
+        currentNode = currentNode.next;
       }
     }
     return false;
+  }
+
+  findIndex(value) {
+    let count = 0;
+    let currentNode = this.head;
+
+    while (currentNode) {
+      if (currentNode.data === value) {
+        return count;
+      } else {
+        currentNode = currentNode.next;
+        count++;
+      }
+    }
+    return -1;
   }
 }
