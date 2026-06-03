@@ -76,4 +76,17 @@ export class LinkedList {
 
     return currentNode.data;
   }
+
+  pop() {
+    const oldHead = this.head.data;
+    const newHead = this.head.next;
+
+    if (oldHead) {
+      this.head = newHead;
+
+      return oldHead;
+    } else {
+      return this.head.data;
+    }
+  }
 }

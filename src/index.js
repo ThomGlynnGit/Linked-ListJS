@@ -7,4 +7,8 @@ newList.append(4);
 newList.prepend(6);
 newList.prepend(12);
 
-console.log(newList.at(3));
+console.log(newList.pop());
+console.log(newList.getHead());
+console.log(newList.pop());
+console.log(newList.getHead());
+console.log(newList.size());
