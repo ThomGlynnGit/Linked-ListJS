@@ -89,4 +89,19 @@ export class LinkedList {
       return this.head.data;
     }
   }
+
+  contains(value) {
+    let currentNode = this.head;
+
+    if (currentNode) {
+      while (currentNode.next) {
+        if (currentNode.data === value || currentNode.next.data === value) {
+          return true;
+        } else {
+          currentNode = currentNode.next;
+        }
+      }
+    }
+    return false;
+  }
 }
