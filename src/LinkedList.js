@@ -31,4 +31,16 @@ export class LinkedList {
       this.head = newHead;
     }
   }
+
+  size() {
+    let count = 0;
+    let currentNode = this.head;
+
+    while (currentNode) {
+      count++;
+      currentNode = currentNode.next;
+    }
+
+    return count;
+  }
 }
