@@ -8,14 +8,27 @@ export class LinkedList {
   append(value) {
     const newNode = new Node(value);
 
+    //linear search through list to find tail node
     let lastNode = this.head;
     if (lastNode) {
       while (lastNode.next) {
         lastNode = lastNode.next;
       }
       lastNode.next = newNode;
+      //if list is empty, append node as head
     } else {
       this.head = newNode;
+    }
+  }
+
+  prepend(value) {
+    const newHead = new Node(value);
+
+    if (this.head) {
+      newHead.next = this.head;
+      this.head = newHead;
+    } else {
+      this.head = newHead;
     }
   }
 }
