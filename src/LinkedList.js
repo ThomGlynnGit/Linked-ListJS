@@ -60,4 +60,20 @@ export class LinkedList {
       return undefined;
     }
   }
+
+  at(index) {
+    let count = 0;
+    let currentNode = this.head;
+
+    while (count < index) {
+      count++;
+      if (currentNode.next === null) {
+        return undefined;
+      } else {
+        currentNode = currentNode.next;
+      }
+    }
+
+    return currentNode.data;
+  }
 }

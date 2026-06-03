@@ -7,4 +7,4 @@ newList.append(4);
 newList.prepend(6);
 newList.prepend(12);
 
-console.log(newList.getTail());
+console.log(newList.at(3));
