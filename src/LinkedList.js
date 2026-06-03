@@ -47,4 +47,17 @@ export class LinkedList {
   getHead() {
     return this.head.data;
   }
+
+  getTail() {
+    let lastNode = this.head;
+    if (lastNode) {
+      while (lastNode.next) {
+        lastNode = lastNode.next;
+      }
+      return lastNode.data;
+    } else {
+      //if list is empty, return undefined
+      return undefined;
+    }
+  }
 }
