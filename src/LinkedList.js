@@ -13,8 +13,9 @@ export class LinkedList {
       while (lastNode.next) {
         lastNode = lastNode.next;
       }
+      lastNode.next = newNode;
+    } else {
+      this.head = newNode;
     }
-
-    lastNode.next = newNode;
   }
 }
