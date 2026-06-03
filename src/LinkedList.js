@@ -15,8 +15,8 @@ export class LinkedList {
         lastNode = lastNode.next;
       }
       lastNode.next = newNode;
-      //if list is empty, append node as head
     } else {
+      //if list is empty, append node as head
       this.head = newNode;
     }
   }
@@ -42,5 +42,9 @@ export class LinkedList {
     }
 
     return count;
+  }
+
+  getHead() {
+    return this.head.data;
   }
 }
