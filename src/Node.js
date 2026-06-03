@@ -1,5 +1,5 @@
 export class Node {
-  constructor(data) {
+  constructor(data = null) {
     this.data = data;
     this.next = null;
   }
