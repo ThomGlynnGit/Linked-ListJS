@@ -117,4 +117,18 @@ export class LinkedList {
     }
     return -1;
   }
+
+  toString() {
+    let currentNode = this.head;
+    let listString = "";
+
+    while (currentNode) {
+      listString += `( ${currentNode.data} ) -> `;
+      currentNode = currentNode.next;
+    }
+
+    listString += "null";
+
+    return listString;
+  }
 }
