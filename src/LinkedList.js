@@ -174,4 +174,12 @@ export class LinkedList {
       preNode.next = subHead;
     }
   }
+
+  removeAt(index) {
+    const tailListHead = this.nodeAt(index + 1);
+
+    const headListTail = this.nodeAt(index - 1);
+
+    headListTail.next = tailListHead;
+  }
 }

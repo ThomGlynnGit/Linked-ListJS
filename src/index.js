@@ -8,3 +8,5 @@ newList.prepend(6);
 newList.prepend(12);
 newList.insertAt(0, "a", "b", "c", "d");
 console.log(newList.toString());
+newList.removeAt(3);
+console.log(newList.toString());
