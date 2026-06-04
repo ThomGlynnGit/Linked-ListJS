@@ -77,6 +77,22 @@ export class LinkedList {
     return currentNode.data;
   }
 
+  nodeAt(index) {
+    let count = 0;
+    let currentNode = this.head;
+
+    while (count < index) {
+      count++;
+      if (currentNode.next === null) {
+        return undefined;
+      } else {
+        currentNode = currentNode.next;
+      }
+    }
+
+    return currentNode;
+  }
+
   pop() {
     const oldHead = this.head.data;
     const newHead = this.head.next;
@@ -130,5 +146,32 @@ export class LinkedList {
     listString += "null";
 
     return listString;
+  }
+
+  insertAt(index, ...values) {
+    const subHead = this.nodeAt(index);
+
+    if (index > 0) {
+      let preNode = this.nodeAt(index - 1);
+      for (const value of values) {
+        const newNode = new Node(value);
+
+        preNode.next = newNode;
+        preNode = preNode.next;
+      }
+
+      preNode.next = subHead;
+    } else if (index === 0) {
+      this.prepend(values[0]);
+
+      let preNode = this.nodeAt(index);
+      for (let i = 1; i < values.length - 1; i++) {
+        const newNode = new Node(values[i]);
+
+        preNode.next = newNode;
+        preNode = newNode;
+      }
+      preNode.next = subHead;
+    }
   }
 }
